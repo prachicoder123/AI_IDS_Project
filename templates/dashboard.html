@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI IDS Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛡️ AI-Based Network Monitoring Dashboard</h1>
+
+    <div class="card">
+        <h2>Total Packets Captured</h2>
+        <p class="value">{{ stats.total_packets }}</p>
+    </div>
+
+    <div class="card">
+        <h2>AI Intrusion Detection Result</h2>
+        <p class="value">{{ ai_prediction }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Protocol Distribution</h2>
+
+        <table>
+            <tr>
+                <th>Protocol</th>
+                <th>Count</th>
+            </tr>
+
+            {% for protocol, count in stats.protocol_count.items() %}
+            <tr>
+                <td>{{ protocol }}</td>
+                <td>{{ count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Top Source IP Addresses</h2>
+
+        <table>
+            <tr>
+                <th>IP Address</th>
+                <th>Packets</th>
+            </tr>
+
+            {% for ip, count in stats.top_sources.items() %}
+            <tr>
+                <td>{{ ip }}</td>
+                <td>{{ count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Top Destination IP Addresses</h2>
+
+        <table>
+            <tr>
+                <th>IP Address</th>
+                <th>Packets</th>
+            </tr>
+
+            {% for ip, count in stats.top_destinations.items() %}
+            <tr>
+                <td>{{ ip }}</td>
+                <td>{{ count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Protocol Traffic Graph</h2>
+
+        <img
+            src="{{ url_for('static', filename='protocol_chart.png') }}"
+            alt="Protocol Traffic Graph"
+            width="600">
+    </div>
+
+    <a class="btn" href="/alerts">
+        View Security Alerts
+    </a>
+
+</div>
+
+</body>
+</html>

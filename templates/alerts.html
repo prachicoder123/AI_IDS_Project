@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alerts</title>
+</head>
+<body>
+
+<h1>Security Alerts</h1>
+
+<ul>
+
+{% for alert in attacks %}
+
+<li>{{ alert }}</li>
+
+{% endfor %}
+
+</ul>
+
+<a href="/">Back Dashboard</a>
+
+</body>
+</html>
